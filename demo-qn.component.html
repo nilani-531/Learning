@@ -1,0 +1,39 @@
+<form [formGroup]="signupForm" (ngSubmit)="onSubmit()">
+
+
+  <input type="text" formControlName="username" placeholder="Username">
+  <p *ngIf="signupForm.get('username')?.touched && signupForm.get('username')?.invalid">
+    Username is required (min 3 chars)
+  </p>
+
+  <input type="email" formControlName="email" placeholder="Email">
+  <p *ngIf="signupForm.get('email')?.errors?.['gmailInvalid']">
+    Email must be a Gmail address
+  </p>
+
+
+  <input type="password" formControlName="password" placeholder="Password">
+  <p *ngIf="signupForm.get('password')?.errors?.['noNumber']">
+    Password must contain at least one number
+  </p>
+
+
+  <label>
+    <input type="checkbox" formControlName="isAbove16">
+    I am above 16
+  </label>
+
+
+  <label>
+    <input type="checkbox" formControlName="agreeTerms">
+    I agree to Terms & Conditions
+  </label>
+
+
+  <button
+    type="submit"
+    [disabled]="signupForm.invalid">
+    Signup
+  </button>
+
+</form>
